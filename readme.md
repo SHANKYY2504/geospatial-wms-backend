@@ -4,23 +4,23 @@ A high-performance backend system for managing, visualizing, and searching geosp
 
 ## 🚀 Features
 
-* [cite_start]**User Isolation:** Strict data separation between User A and User B. User A cannot access or search User B's layers [cite: 38-44].
-* [cite_start]**Automated WMS Publishing:** Uploading a GeoTIFF or GeoJSON automatically creates a Store and Layer in GeoServer via REST API [cite: 5, 65-69].
-* [cite_start]**Spatial Search:** Cesium-optimized search API allowing queries by keyword, bounding box, and proximity [cite: 7-10].
-* [cite_start]**Layer Management:** Full CRUD capabilities for geospatial layers with automatic cleanup of files and database records [cite: 99-105].
-* [cite_start]**Styling:** Support for uploading and applying SLD styles to layers [cite: 125-131].
-* [cite_start]**Secure Auth:** JWT-based authentication[cite: 44].
+* **User Isolation:** Strict data separation between User A and User B. User A cannot access or search User B's layers [cite: 38-44].
+* **Automated WMS Publishing:** Uploading a GeoTIFF or GeoJSON automatically creates a Store and Layer in GeoServer via REST API [cite: 5, 65-69].
+* **Spatial Search:** Cesium-optimized search API allowing queries by keyword, bounding box, and proximity [cite: 7-10].
+* **Layer Management:** Full CRUD capabilities for geospatial layers with automatic cleanup of files and database records [cite: 99-105].
+* **Styling:** Support for uploading and applying SLD styles to layers [cite: 125-131].
+* **Secure Auth:** JWT-based authentication[cite: 44].
 
 ---
 
 ## 🛠️ Tech Stack
 
 * **Backend:** FastAPI (Python)
-* [cite_start]**Database:** PostgreSQL 15 + PostGIS 3.3 [cite: 35]
-* [cite_start]**Map Server:** GeoServer (Dockerized) [cite: 34]
+* **Database:** PostgreSQL 15 + PostGIS 3.3 [cite: 35]
+* **Map Server:** GeoServer (Dockerized) [cite: 34]
 * **ORM:** SQLAlchemy + GeoAlchemy2
 * **Migration:** Alembic
-* [cite_start]**Containerization:** Docker & Docker Compose 
+* **Containerization:** Docker & Docker Compose 
 
 ---
 
@@ -34,36 +34,48 @@ A high-performance backend system for managing, visualizing, and searching geosp
 ```bash
 git clone <your-repo-url>
 cd geoserver-postgis-stack
+```
 
 
 2. Start Services (One-Command Setup)
 We use Docker Compose to spin up the Database and GeoServer.
-
+```bash
 docker-compose up -d
+```
 Wait ~1 minute for GeoServer to fully initialize.
 
 3. Backend Setup
 The backend runs locally to interact with the Dockerized services.
 
 A. Create Virtual Environment:
+```bash
 cd backend
 python -m venv venv
 # Windows:
 venv\Scripts\activate
 # Mac/Linux:
 source venv/bin/activate
+```
 
 B. Install Dependencies:
+```bash
 pip install -r requirements.txt
+```
 
 C. Database Migration: Create the tables in PostGIS.
+```bash
 alembic upgrade head
+```
 
 D. Seed Users: Create the default userA and userB .
+```bash
 python initial_data.py
+```
 
 E. Run the Server:
+```bash
 uvicorn app.main:app --reload
+```
 API will be available at: http://localhost:8000
 
 🔒 User Isolation Strategy
@@ -120,6 +132,7 @@ User A's search will not find User B's india_boundaries.
 
 📡 API Reference
 Method,Endpoint,Description
+```bash
 POST,/api/login/access-token,Login to get JWT Token
 POST,/api/me/uploads,Upload GeoTIFF/GeoJSON and publish to WMS
 GET,/api/me/layers,List all layers owned by current user
@@ -127,3 +140,4 @@ DELETE,/api/me/layers/{id},"Delete layer from DB, Disk, and GeoServer"
 GET,/api/me/search,"Spatial search (Keywords, BBox, Proximity)"
 POST,/api/me/styles,Upload SLD style file
 PUT,/api/me/layers/{id}/style,Apply a style to a layer
+```
